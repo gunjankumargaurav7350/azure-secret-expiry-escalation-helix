@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-labelledby="t d">
+  <title id="t">Secret Expiry Escalation &amp; BMC Helix Ticketing — Architecture &amp; Pipeline Flow</title>
+  <desc id="d">30d warning -&gt; 15d auto-ticket -&gt; 7d 3x/day alerts -&gt; 2d hourly -&gt; P1 Helix escalation</desc>
+  <defs>
+    <pattern id="visioGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.6"/>
+    </pattern>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0078D4"/>
+    </marker>
+  </defs>
+  <style>
+    .font { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="0" y="0" width="1200" height="410" rx="8" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1200" height="410" rx="8" fill="url(#visioGrid)"/>
+  <rect x="1" y="1" width="1198" height="408" rx="7" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="58" rx="7" fill="#FFFFFF"/>
+  <line x1="1" y1="59" x2="1199" y2="59" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1" y="1" width="8" height="58" rx="2" fill="#0078D4"/>
+  <text x="26" y="29" class="font" font-size="18" font-weight="700" fill="#0F172A">Secret Expiry Escalation &amp; BMC Helix Ticketing</text>
+  <text x="26" y="48" class="font" font-size="12" fill="#64748B">30d warning -&gt; 15d auto-ticket -&gt; 7d 3x/day alerts -&gt; 2d hourly -&gt; P1 Helix escalation</text>
+  <text x="36" y="96" class="font" font-size="12" font-weight="700" fill="#334155">1. End-to-End Solution Flow</text>
+  
+    <g>
+      <rect x="36" y="114" width="252" height="108" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+      <rect x="36" y="114" width="252" height="28" rx="6" fill="#E0F2FE"/>
+      <rect x="36" y="136" width="252" height="6" fill="#E0F2FE"/>
+      <line x1="36" y1="142" x2="288" y2="142" stroke="#0284C7" stroke-width="1"/>
+      <text x="48" y="133" class="font" font-size="11" font-weight="700" fill="#0369A1">Inventory</text>
+      <text x="48" y="169" class="font" font-size="14.5" font-weight="700" fill="#0F172A">Scan Vaults &amp; Repos</text>
+      <text x="48" y="193" class="font" font-size="12" fill="#475569">Key Vault + Git Secrets</text>
+    </g><line x1="288" y1="168" x2="320" y2="168" stroke="#475569" stroke-width="2" marker-end="url(#arrowDark)"/>
+    <g>
+      <rect x="326" y="114" width="252" height="108" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+      <rect x="326" y="114" width="252" height="28" rx="6" fill="#EDE9FE"/>
+      <rect x="326" y="136" width="252" height="6" fill="#EDE9FE"/>
+      <line x1="326" y1="142" x2="578" y2="142" stroke="#7C3AED" stroke-width="1"/>
+      <text x="338" y="133" class="font" font-size="11" font-weight="700" fill="#5B21B6">SLA Engine</text>
+      <text x="338" y="169" class="font" font-size="14.5" font-weight="700" fill="#0F172A">Evaluate Days Left</text>
+      <text x="338" y="193" class="font" font-size="12" fill="#475569">30d / 15d / 7d / 2d / &lt;=0d</text>
+    </g><line x1="578" y1="168" x2="610" y2="168" stroke="#475569" stroke-width="2" marker-end="url(#arrowDark)"/>
+    <g>
+      <rect x="616" y="114" width="252" height="108" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+      <rect x="616" y="114" width="252" height="28" rx="6" fill="#FEF3C7"/>
+      <rect x="616" y="136" width="252" height="6" fill="#FEF3C7"/>
+      <line x1="616" y1="142" x2="868" y2="142" stroke="#D97706" stroke-width="1"/>
+      <text x="628" y="133" class="font" font-size="11" font-weight="700" fill="#92400E">Notify</text>
+      <text x="628" y="169" class="font" font-size="14.5" font-weight="700" fill="#0F172A">Teams &amp; Email Cadence</text>
+      <text x="628" y="193" class="font" font-size="12" fill="#475569">Daily -&gt; 3x/day -&gt; Hourly</text>
+    </g><line x1="868" y1="168" x2="900" y2="168" stroke="#475569" stroke-width="2" marker-end="url(#arrowDark)"/>
+    <g>
+      <rect x="906" y="114" width="252" height="108" rx="6" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+      <rect x="906" y="114" width="252" height="28" rx="6" fill="#D1FAE5"/>
+      <rect x="906" y="136" width="252" height="6" fill="#D1FAE5"/>
+      <line x1="906" y1="142" x2="1158" y2="142" stroke="#059669" stroke-width="1"/>
+      <text x="918" y="133" class="font" font-size="11" font-weight="700" fill="#065F46">ITSM</text>
+      <text x="918" y="169" class="font" font-size="14.5" font-weight="700" fill="#0F172A">BMC Helix Ticketing</text>
+      <text x="918" y="193" class="font" font-size="12" fill="#475569">Auto Ticket (15d) -&gt; P1 (&lt;=0d)</text>
+    </g>
+  <line x1="24" y1="252" x2="1176" y2="252" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="36" y="284" class="font" font-size="12" font-weight="700" fill="#0078D4">2. CI/CD Pipeline Design (GitHub Actions &amp; Azure DevOps)</text>
+  
+    <g>
+      <rect x="36" y="302" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="36" y="302" width="5" height="64" rx="2" fill="#0078D4"/>
+      <text x="52" y="323" class="mono" font-size="10.5" font-weight="700" fill="#0078D4">Stage 1</text>
+      <text x="52" y="346" class="font" font-size="12" font-weight="600" fill="#1E293B">Hourly Cron Trigger</text>
+    </g><line x1="244" y1="334" x2="262" y2="334" stroke="#0078D4" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+    <g>
+      <rect x="266" y="302" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="266" y="302" width="5" height="64" rx="2" fill="#0078D4"/>
+      <text x="282" y="323" class="mono" font-size="10.5" font-weight="700" fill="#0078D4">Stage 2</text>
+      <text x="282" y="346" class="font" font-size="12" font-weight="600" fill="#1E293B">Syntax &amp; Unit Tests</text>
+    </g><line x1="474" y1="334" x2="492" y2="334" stroke="#0078D4" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+    <g>
+      <rect x="496" y="302" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="496" y="302" width="5" height="64" rx="2" fill="#0078D4"/>
+      <text x="512" y="323" class="mono" font-size="10.5" font-weight="700" fill="#0078D4">Stage 3</text>
+      <text x="512" y="346" class="font" font-size="12" font-weight="600" fill="#1E293B">Evaluate Secret TTLs</text>
+    </g><line x1="704" y1="334" x2="722" y2="334" stroke="#0078D4" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+    <g>
+      <rect x="726" y="302" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="726" y="302" width="5" height="64" rx="2" fill="#0078D4"/>
+      <text x="742" y="323" class="mono" font-size="10.5" font-weight="700" fill="#0078D4">Stage 4</text>
+      <text x="742" y="346" class="font" font-size="12" font-weight="600" fill="#1E293B">Dispatch Alerts</text>
+    </g><line x1="934" y1="334" x2="952" y2="334" stroke="#0078D4" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+    <g>
+      <rect x="956" y="302" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="956" y="302" width="5" height="64" rx="2" fill="#0078D4"/>
+      <text x="972" y="323" class="mono" font-size="10.5" font-weight="700" fill="#0078D4">Stage 5</text>
+      <text x="972" y="346" class="font" font-size="12" font-weight="600" fill="#1E293B">Create/Escalate Helix</text>
+    </g>
+</svg>
